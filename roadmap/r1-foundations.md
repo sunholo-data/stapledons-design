@@ -1,6 +1,6 @@
 # R1: Foundations, from spike to first playable journey
 
-**Status:** In progress (snapshot: 2026-10-15)
+**Status:** In progress (current priority updated 2026-12-03)
 **Target:** r1 (four milestones after the spike)
 **Priority:** P0
 **Dependencies:** [ADR 0001](../decisions/0001-engine-and-architecture.md), [relativity spec](../physics/relativity-spec.md), [Higgs bubble physics](../physics/higgs-bubble.md)
@@ -8,6 +8,16 @@
 **Implementation:** milestone design docs, sprints and the mission charter
 live in `stapledons-godot/design_docs/`. The first is
 [M1 relativistic sky](https://github.com/sunholo-data/stapledons-godot/blob/main/design_docs/implemented/r1/m1-relativistic-sky.md).
+
+## Current R1 priority · 3 December 2026
+
+The sky, journey core and black-hole criteria are met. The first voyage still needs to pass its cruise performance check (M4 AC12). Iteration 143 shipped two crew-simulation package updates. On the recorded cruise case, the monthly crew decision fell from 108–118 ms to 73–85 ms against a 50 ms tick budget. Replays remained byte-identical. [Release and measurements](https://github.com/sunholo-data/stapledons-godot/pull/509)
+
+1. The mission loop designs O3 under D-171 B and D-172 C so a late simulation reply can no longer stall rendering.
+2. Review one combined dev build on Mark’s laptop, play through the voyage, and remeasure AC12. Record the measurement and Mark’s acceptance before merging O3.
+3. In parallel, the telescope and playable-ship owners repair the two red nightly checks in the next attended maintenance slot. [Nightly issue](https://github.com/sunholo-data/stapledons-godot/issues/392)
+
+The [mission charter](https://github.com/sunholo-data/stapledons-godot/blob/main/design_docs/stapledon-mission.md) holds the live queue. The milestone table below preserves its earlier snapshot.
 
 ## Game vision alignment
 
@@ -38,10 +48,6 @@ This table records progress; the acceptance criteria below still define completi
 | Free-navigation recovery | D-63 landed in game #199: rest start near Earth, stable body hierarchy, actionable refusals, real-time idle, visible Earth at arrival/+60s, default mouse look, panel pointer ownership, pause and default-visible local clouds. Stops are inertial standoffs. Native OS pointer capture remains unverified on the unattended desktop; the production focus guard is intact. |
 | Optional crew AI | Offline stub by default; live opt-in lines ship for the Archive (game #214) and the crew (game #224). The Medic voice audition (AI.10b) remains pending. |
 | Crew (R2 preview) | R2-CREW landed (game #224), crew_core 0.4.x, the Crew console (game #239). See [r2-voyage-life.md](r2-voyage-life.md). |
-
-The mission loop works the approved queue (32 iterations by 2026-10-15; records on
-[issue #119](https://github.com/sunholo-data/stapledons-godot/issues/119)). Its next product
-items are M4.6gR3 and row 7i; attended work proceeds alongside.
 
 ## Problem
 
