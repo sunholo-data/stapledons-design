@@ -3,6 +3,7 @@
 ## Status
 
 - **Status:** Approved 2026-10-27 (Mark, attended; the open questions are answered below). Proposed 2026-10-27 (Mark, attended: "we need the graphics for the planets with life civ etc, and fun with generating alien communication").
+- **Seeded biospheres (§5):** added 2026-12-14 (D-194, Mark, attended); built in the loop lab (`sunholo/biosphere` 0.1.1).
 - **Priority:** P2. It follows the evidence, finder and console work, but its art direction should be agreed early.
 - **Roadmap:** [r3-signals-and-contact.md](../../roadmap/r3-signals-and-contact.md), track V.
 - **Builds on:**
@@ -86,6 +87,22 @@ Each civilisation gets a **communication system** generated from its seed and it
 The fun is in learning a system across a run. The first message is noise and structure. By the fourth letter, decades later, the crew can read most of it, and the glyphs have become familiar faces.
 
 ---
+
+### 5. Seeded biospheres: what life is like in each place (D-194)
+
+Mark (attended 2026-12-14): *"we could do some kind of seeded random seeding of what life evolves like in each place, given what exobiology we know and can speculate upon?"* Every living world gets a biosphere, deterministic from the world (its run's seed and its id), drawn from distributions conditioned on its physics. Each trait is labelled **Known** (physics, or Earth's record) or **Speculation** (a design value, stated as such). The maths lives in `sunholo/biosphere` (0.1.1); the loop lab draws it in its hidden truth and shows it only on arrival (D-68). The implementation, the full trait table and the verification log are in the game repo's `design_docs/planned/r3/loop-lab.md` §1.8.
+
+| Trait | Drawn from | Label |
+|---|---|---|
+| Pigment and colour under the host star | Kiang et al. 2007 Table 2a peak surface photon flux (F2V 451 nm, Sun 677, K2V 667, M1V 754, M5V 1043); absorbance at the peak; M-dwarf plants may look black (Kiang 2008) | Known flux, Speculation colour |
+| Energy | oxygenic; into the near-infrared around M dwarfs; anoxygenic near-infrared at or below 0.2 suns (Lingam & Loeb 2019); chemosynthesis under ice (Earth's vents, Corliss et al. 1979) | Speculation |
+| Water | ocean, dune or Earth-like by stellar mass (Tian & Ida 2015) | Speculation after the paper |
+| Tidal locking, biome | Barnes 2017 despin; terminator forests, an eyeball sea (Pierrehumbert 2011), under-ice, oases | Speculation (drawn Q and spin) |
+| Size and flight | square-cube land limit from Earth's largest (Sellers et al. 2013); a flight limit ∝ ρ³/g⁹ from the largest pterosaurs (Witton & Habib 2010) | Known land limit, Speculation flight |
+| Senses | eyes at the human eye's ratio to the star's Wien peak | Speculation |
+| Minds | sociality, signal mode, rhythm, face or not, how they show state, glyph script (radial bodies write radially, §4), carrier (radio, optical, occulter) | Speculation |
+
+The biosphere's ten buckets form a content key, so a generated picture (D-193) serves every world that would look alike; study (D-190) and contact (D-191) read the same traits.
 
 ## Acceptance criteria (for the implementation design that follows)
 
