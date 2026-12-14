@@ -23,7 +23,7 @@ Mark's words, verbatim, answering questions about Earth's doom and the Home pict
 
 > "yeah lets have them so we can reference them later. lets make it a difficulty setting how much time we have left."
 
-- **R1. Earth's remaining time N is a difficulty setting**, inside the canon range of about 10,000 to 24,000 Earth years until the rogue black hole's pass. The levels in §1 are ruled (Mark, 2026-10-19: "yes we will use those difficulty values for now"); playtesting may tune them.
+- **R1. Earth's remaining time N is a difficulty setting**, inside the canon range of about 10,000 to 24,000 Earth years until the rogue black hole's pass. The levels in §1 are ruled (Mark, 2026-10-19: "yes we will use those difficulty values for now"); playtesting may tune them. Confirmed by D-192 and D-195 (Mark, 2026-12-14 and 2026-12-15) over the brief 100,000-year Standard of 2026-11-12: the game's 1-in-N selection costs the same luck (1 in 36 universes) at every level (premise §2).
 - **R2. The crossing review's Home pictures become fate-dependent** past the point where the doom matters, with a **pool of picture variants per fate**: approaching, saved, scorched, ejected, captured, comet showers, diaspora (§4).
 
 ## Game vision alignment
