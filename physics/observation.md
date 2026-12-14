@@ -448,7 +448,10 @@ So a narrowband record is a detection only at S/N 10 or more, and a miss is
 weighed against 10. The belief then mixes
 this ratio with the chance that a world in each state has such a transmitter
 (the presence rows of `seti`; 0 for every state without technology, §7.2's
-"per-look chance 1" for leakage on a technological world).
+"per-look chance 1" for leakage on a technological world, and from
+sunholo/observe 0.3.2 leakage 0 for a world past its technological era:
+leakage is technology in use, and the game's truth draws it only for a
+Technological world).
 
 ## 3. Provenance
 
