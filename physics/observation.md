@@ -13,8 +13,10 @@ OB-119 to OB-150, the signature ladder (§7) and the definition of "detected"
 (§8). No earlier row changes. Rows OB-119 on are for the `ladder` module of
 `sunholo/observe` 0.3.0.
 **Third addendum (2026-12-14, draft, R3-LOOP-LAB, ledger D-187):** what a
-narrowband radio detection is worth: §2.13 and rows OB-151 to OB-166, for the
-`seti` module of `sunholo/observe` 0.3.0 (published). No earlier row changes.
+narrowband radio detection is worth: §2.13 and rows OB-151 to OB-167, for the
+`seti` module of `sunholo/observe` (0.3.0; 0.3.1 weighs a miss against the
+search's threshold, S/N 10: OB-165 and OB-166 as printed here, OB-167 new).
+No earlier row changes.
 
 ## 1. What this registry pins
 
@@ -439,7 +441,11 @@ ln [P(looks | T) / P(looks | F)] = Σ_i −ln P_fa(x_i) − (k − 1) ln w      
                                    + Σ_j [ln Q(y_j − x_thr) − ln Q(−x_thr)]
 ```
 
-x_thr is the record threshold (the hint, SNR 5, OB-41). The belief then mixes
+x_thr is the search's own threshold, S/N 10 (Price et al. 2020; `seti.searchThresholdSnr`
+from sunholo/observe 0.3.1). The hint, SNR 5, cannot be a narrowband search's
+threshold: its 2.5 × 10¹¹ trials cross it by chance almost surely (OB-152).
+So a narrowband record is a detection only at S/N 10 or more, and a miss is
+weighed against 10. The belief then mixes
 this ratio with the chance that a world in each state has such a transmitter
 (the presence rows of `seti`; 0 for every state without technology, §7.2's
 "per-look chance 1" for leakage on a technological world).
@@ -716,8 +722,9 @@ count as significant figures. Unless a row says otherwise:
 | OB-162 | P(technological) after OB-159, prior [0.5 − m, 0.3, 0.2, 0, m, 0, 0, 0] with m = 1/24,000 | 0.1034 | — |
 | OB-163 | The same after OB-161 | 1.000 | — |
 | OB-164 | OB-162 with m = 1/3,000,000 | 9.221 × 10⁻⁴ | — |
-| OB-165 | OB-162 followed by a miss where the look would have reached SNR 10 | 3.307 × 10⁻⁸ | — |
-| OB-166 | Likelihood ratio of a miss at reachable SNR 1, Q(1 − 5)/Q(−5) | 0.9999686 | — |
+| OB-165 | OB-162 followed by a miss where the look would have reached SNR 10 | 0.05454 | — |
+| OB-166 | Likelihood ratio of a miss at reachable SNR 5, Q(5 − 10)/Q(−10) | 0.9999997 | — |
+| OB-167 | OB-162 followed by a miss where the look would have reached SNR 20 (the miss alone: 7.620 × 10⁻²⁴) | 8.792 × 10⁻²⁵ | — |
 
 ### What the rows say about reach
 
@@ -791,7 +798,10 @@ with the feature document.
   a prior of 1 in 24,000 that is a one-in-ten candidate (OB-162); against 1 in
   3 million, one in a thousand (OB-164). Seen again in its window it is
   1.5 × 10¹² to 1 (OB-161), and minds are certain to eight figures (OB-163).
-  Not seen again where it would have been, it falls below the prior (OB-165).
+  Not seen again by a re-look as deep as the first, it only halves (OB-165):
+  at the threshold a real signal is missed half the time. A re-look that would
+  have reached SNR 20 (four times the integration) drops it far below the
+  prior (OB-167). A confirmation look costs time, and a deeper one costs more.
   This is the survey practice of §3: every candidate so far has failed the
   second look.
 - **Waste heat is a question of fraction, not distance.** One percent of a
