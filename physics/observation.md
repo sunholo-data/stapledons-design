@@ -17,6 +17,10 @@ narrowband radio detection is worth: §2.13 and rows OB-151 to OB-167, for the
 `seti` module of `sunholo/observe` (0.3.0; 0.3.1 weighs a miss against the
 search's threshold, S/N 10: OB-165 and OB-166 as printed here, OB-167 new).
 No earlier row changes.
+**Fourth addendum (2026-12-14, draft, R3-LOOP-LAB §1.6, "beacons and the lens"):**
+a star as a gravitational lens (§2.14, rows OB-168 to OB-187) and a beacon's
+target list (§2.15, rows OB-188 to OB-196), for the `lens` and `beacon` modules
+of `sunholo/observe` 0.4.0. No earlier row changes.
 
 ## 1. What this registry pins
 
@@ -453,6 +457,87 @@ sunholo/observe 0.3.2 leakage 0 for a world past its technological era:
 leakage is technology in use, and the game's truth draws it only for a
 Technological world).
 
+### 2.14 A star as a gravitational lens (`lens`)
+
+A star bends a ray passing at impact parameter b by 2 r_g / b (r_g = 2GM/c²,
+`relativity.schwarzschild.weakDeflection`), so rays grazing the limb meet on
+the far axis at
+
+```
+F = R² c² / (4 G M) = R / (2 r_g / R)        the Sun: 547.8 AU
+F(b) = F (b/R)²                               rays at b; 1.05 R: 603.9 AU
+```
+
+and every point farther out on that line is a focus (signals-and-instruments
+§4.4). On the axis the gain over the unlensed flux is
+
+```
+μ₀ = (4π² r_g / λ) / (1 − e^(−4π² r_g/λ))    the Sun at 1 µm: 1.166 × 10¹¹
+```
+
+A telescope of aperture d does not collect μ₀: averaged over its aperture,
+a point source gives μ̄ = μ₀ [J₀²(x) + J₁²(x)] with x = (π d/λ) √(2 r_g / z)
+(Turyshev & Toth 2017, Eq. 143, as Hippke 2017 quotes it in his Eq. 8). For
+d = 1 m, λ = 1 µm, z = 600 AU, μ̄ = 2.869 × 10⁹ (Hippke: 2.87 × 10⁹), as much
+as an unlensed telescope of d √μ̄ = 53.56 km. Hippke prints 75.75 km, which is
+d √(5.74 × 10⁹), twice his own Eq. 8: the registry keeps the equation.
+
+**The corona.** The Sun's plasma bends radio away from the Sun. Below a
+critical frequency the two cancel and rays at b never focus (Turyshev &
+Andersson 2003, Eq. 15–16):
+
+```
+ν_crit²(b) = (2.161 GHz)² [2952 (R/b)^15 + 228 (R/b)^5 + 1.1 (R/b)]
+F(b, ν) = F (b/R)² / [1 − (ν_crit(b)/ν)²]      ν > ν_crit(b)
+```
+
+At the limb ν_crit = 121.9 GHz (the paper: about 120). At the hydrogen line
+(1.420 GHz) the nearest focus is 3.820 × 10⁴ AU, 0.6041 ly out; at 10 GHz
+3388 AU; at 1 THz 556.0 AU. So the radio search gains nothing from the Sun at
+its optical focal distance. No other star's corona is modelled.
+
+**A lensed look.** Turyshev et al. 2018 (white paper) give, for a 1 m
+telescope at the Sun's focus and an Earth twin at 30 pc, a spectroscopic S/N
+of 10³ in 1 s, with imaging time ∝ D⁴ and ∝ d⁻³. The `lens` module scales
+that reference as
+
+```
+S/N = 10³ × (flux / Earth twin) × (μ₀ / μ₀,☉) × (30 pc / D)² × (d / 1 m)^1.5 × √(t / 1 s)
+```
+
+The flux scaling and the gain ratio for another lens are game
+approximations (§5). For an Earth twin 3000 ly away, a 10 m telescope and 90
+days behind a 0.2 M☉ star, S/N 1.876 × 10⁴.
+
+### 2.15 A beacon's target list (`beacon`)
+
+A beacon dwelling τ_d on each target and sweeping a share F of its sky with a
+beam of half-angle θ revisits each after τ_r, with τ_d/τ_r = θ²/(16 F)
+(Benford, Benford & Benford 2010, Eq. 6; §2.12, OB-145). Read as a list, it
+holds N = 16 F / θ² targets, each revisited every N τ_d. The registry's
+beacon (§7.3: θ = F = 10⁻⁴, τ_d = 1 s) holds 160,000 and comes back every
+1.852 days (OB-146).
+
+**Who is on the list.** Benford et al. (§3.2) contrast short dwells over a
+swept band with long dwells on "targets … preselected based on existing
+observational information", and (§3.3) a beacon that "targets our region in
+part because they have detected signs of life in Earth's atmosphere such as
+out-of-equilibrium chemistry (oxygen, ozone)". Nobody aims at a ship. The
+game's beacon lists the living-world stars nearest its builder (Design).
+
+**Inside the beam.** At distance D the beam is θ D across (632.4 AU at
+100 ly). A receiver at a targeted star is inside it; one on that star's focal
+line is inside it only on the far side from the builder, the line the lens
+look uses anyway.
+
+**Hearing it.** A look of T expects T / τ_r visits; with each detected with
+chance p, it hears the beacon with chance 1 − exp(−p T/τ_r) (0.4173 in a day
+with p = 1; it misses a 30-day look with chance 9.214 × 10⁻⁸). The registry's
+narrowband visit (1 Hz, 1 s) reaches S/N 10 at 8415 ly. The paper's own
+beacons are broadband pulses wider than 1 MHz (§3.1); one such 1 s pulse at
+10¹⁷ W reaches the hint at 376.3 ly and S/N 10 at 266.1 ly. The registry's
+narrowband budget is a game approximation (§7.3).
+
 ## 3. Provenance
 
 "Verified" means the cited location was opened for this registry and the
@@ -463,6 +548,8 @@ not opened or does not state the number.
 
 | Quantity | Adopted value | Evidence and precise location | Status |
 |---|---|---|---|
+| Gravitational lens of a star | §2.14 | [Hippke 2017](https://arxiv.org/abs/1706.05570), Eq. 4–9 (quoting Turyshev & Toth 2017, PRD 96, 024008); the 1 m, 1 µm, 600 AU example (μ̄ 2.87 × 10⁹; its 75.75 km does not follow from its Eq. 8). [Turyshev & Andersson 2003](https://arxiv.org/abs/gr-qc/0205126), MNRAS 341, 577, abstract and Eq. 15–17 (the corona; b/R from 1.05 to 1.35 in practice). [Turyshev et al. 2018](https://arxiv.org/abs/1803.04319), white paper: S/N 10³ in 1 s for a 1 m telescope, Earth twin at 30 pc; imaging time ∝ D⁴ and ∝ d⁻³ | Verified (opened 2026-12-14); the scaling to other planets and lenses is Adopted |
+| A beacon's target list | §2.15 | [Benford, Benford & Benford 2010](https://arxiv.org/abs/0810.3966), Astrobiology 10, 491: Eq. 6; §3.1 (broadband, wider than 1 MHz); §3.2 (preselected targets); §3.3 (signs of life as the reason to aim) | Verified (opened 2026-12-14); "the living-world stars nearest the builder" is Design |
 | h, c, k, AU, pc | §2.1 | SI 2019 definitions; IAU 2012 Resolution B2 (AU); IAU 2015 Resolution B2 (pc) | Adopted, exact by definition; the resolutions were not re-opened for this pass |
 | R☉, T☉, R⊕, R_J | 6.957 × 10⁸ m, 5772 K, 6.3781 × 10⁶ m, 7.1492 × 10⁷ m | [IAU 2015 Resolution B3](https://arxiv.org/abs/1510.07674), recommendation 3 (the list of nominal values) | Verified |
 | Star spectrum | Blackbody at T☉ and R☉ | Game model. Its luminosity 4π R☉² σ T☉⁴ equals the nominal 3.828 × 10²⁶ W of the same resolution | Design; a game approximation (§5) |
@@ -728,6 +815,35 @@ count as significant figures. Unless a row says otherwise:
 | OB-165 | OB-162 followed by a miss where the look would have reached SNR 10 | 0.05454 | — |
 | OB-166 | Likelihood ratio of a miss at reachable SNR 5, Q(5 − 10)/Q(−10) | 0.9999997 | — |
 | OB-167 | OB-162 followed by a miss where the look would have reached SNR 20 (the miss alone: 7.620 × 10⁻²⁴) | 8.792 × 10⁻²⁵ | — |
+| OB-168 | Schwarzschild radius of the Sun, 2GM☉/c² | 2953 | m |
+| OB-169 | Sun's focal distance for rays at the limb, R²c²/(4GM) | 547.8 | AU |
+| OB-170 | The same for a K dwarf, 0.7 R☉ and 0.75 M☉ | 357.9 | AU |
+| OB-171 | The same for an M dwarf, 0.2 R☉ and 0.2 M☉ | 109.6 | AU |
+| OB-172 | The same for Proxima Centauri, 0.1542 R☉ and 0.1221 M☉ | 106.7 | AU |
+| OB-173 | The same for Sirius A, 1.711 R☉ and 2.063 M☉ | 777.3 | AU |
+| OB-174 | On-axis gain of the Sun at 1 µm | 1.166 × 10¹¹ | — |
+| OB-175 | On-axis gain of a 0.2 M☉ star at 1 µm | 2.332 × 10¹⁰ | — |
+| OB-176 | On-axis gain of Sirius A at 1 µm | 2.405 × 10¹¹ | — |
+| OB-177 | On-axis gain of the Sun in vacuum at the hydrogen line | 5.524 × 10⁵ | — |
+| OB-178 | Gain a 1 m telescope collects at 1 µm, 600 AU (Hippke 2017: 2.87 × 10⁹) | 2.869 × 10⁹ | — |
+| OB-179 | Unlensed aperture equal to OB-178, d √μ̄ (Hippke prints 75.75) | 53.56 | km |
+| OB-180 | PSF core radius at 1 µm, 600 AU | 4.718 | cm |
+| OB-181 | PSF core radius at the hydrogen line, 600 AU | 9.958 | km |
+| OB-182 | Corona's critical frequency at the limb (Turyshev & Andersson 2003: about 120) | 121.9 | GHz |
+| OB-183 | The same at 1.05 R☉ | 86.43 | GHz |
+| OB-184 | Focus of rays at 1.05 R☉: vacuum 603.9 AU; at 300 GHz | 658.6 | AU |
+| OB-185 | Sun's nearest focus at the hydrogen line (0.6041 ly) | 3.820 × 10⁴ | AU |
+| OB-186 | The same at 10 GHz (at 1 THz: 556.0 AU) | 3388 | AU |
+| OB-187 | Lensed S/N: Earth twin 3000 ly away, 10 m telescope, 90 days behind a 0.2 M☉ star | 1.876 × 10⁴ | — |
+| OB-188 | Targets in a beacon's list, 16F/θ², θ = F = 10⁻⁴ | 1.600 × 10⁵ | — |
+| OB-189 | Share of its sky a list of 1000 targets sweeps, Nθ²/16 | 6.250 × 10⁻⁷ | — |
+| OB-190 | Beam diameter θD at 100 ly | 632.4 | AU |
+| OB-191 | The same at 1000 ly | 6324 | AU |
+| OB-192 | Visits expected in a 30-day look, revisit OB-146 | 16.20 | — |
+| OB-193 | Chance a 1-day look hears it, every visit detected | 0.4173 | — |
+| OB-194 | Chance a 30-day look misses it | 9.214 × 10⁻⁸ | — |
+| OB-195 | Distance at which one 1 s visit at 10¹⁷ W, 1 Hz reaches S/N 10 (the hint: OB-149) | 8415 | ly |
+| OB-196 | Broadband 1 s pulse, 10¹⁷ W in 1 MHz: hint 376.3 ly; S/N 10 at | 266.1 | ly |
 
 ### What the rows say about reach
 
