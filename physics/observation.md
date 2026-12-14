@@ -12,6 +12,9 @@ transmitter's beam stays on a receiver and how often it returns: §2.12, rows
 OB-119 to OB-150, the signature ladder (§7) and the definition of "detected"
 (§8). No earlier row changes. Rows OB-119 on are for the `ladder` module of
 `sunholo/observe` 0.3.0.
+**Third addendum (2026-12-14, draft, R3-LOOP-LAB, ledger D-187):** what a
+narrowband radio detection is worth: §2.13 and rows OB-151 to OB-166, for the
+`seti` module of `sunholo/observe` 0.3.0 (published). No earlier row changes.
 
 ## 1. What this registry pins
 
@@ -392,6 +395,55 @@ with (Benford et al. 2010, Eq. 6)
 t_d / t_r = θ² / (16 F)
 ```
 
+### 2.13 What a narrowband detection is worth (`seti`)
+
+§2.6 gives the SNR of a narrowband signal; §8 says when a record counts as
+detected. Neither says how much a detection should move a belief. That
+depends on what else could make the same record.
+
+**Nothing natural is that narrow.** Natural emitters have fractional
+bandwidths of 10⁻³ to 10⁻⁴, water masers as little as 10⁻⁶; technology
+reaches 10⁻¹² (Tarter 2001). A carrier of 1 Hz at 1.4 GHz is 7 × 10⁻¹⁰. So a
+false narrowband record is noise or interference, never a natural source:
+the chance that a world without technology shows one is 0.
+
+**Noise.** After averaging, the radiometer SNR of §2.6 is in units of the
+noise's standard deviation. A search over N independent trials (channels
+times drift rates) crosses SNR x by chance with probability
+
+```
+P_noise(x) = 1 − exp(−N Q(x)),   Q(x) = erfc(x/√2)/2
+N = (B_search / δν) × (2 ν̇_max t / δν + 1)
+```
+
+**Interference.** The rate at which a false *signal of interest* (present in
+every ON pointing, absent in every OFF, drifting, and surviving inspection)
+turns up per target observation is measured (§3): one in 2,769. A look's
+false-alarm chance at SNR x is
+
+```
+P_fa(x) = P_noise(x) + P_soi − P_noise(x) P_soi
+```
+
+**Confirmation.** A real, steady transmitter is there again when the target
+is re-observed, at the frequency the first detection's drift predicts. A
+false candidate is seen again only if a second false alarm falls inside that
+window, chance P_fa × w with w = window / search band.
+
+**The likelihood of a set of looks** at one signal of one target, with T a
+transmitter there and F not, k detections at SNRs x_i and misses at the SNR
+y_j each look would have reached on the signal seen:
+
+```
+ln [P(looks | T) / P(looks | F)] = Σ_i −ln P_fa(x_i) − (k − 1) ln w      (k ≥ 1)
+                                   + Σ_j [ln Q(y_j − x_thr) − ln Q(−x_thr)]
+```
+
+x_thr is the record threshold (the hint, SNR 5, OB-41). The belief then mixes
+this ratio with the chance that a world in each state has such a transmitter
+(the presence rows of `seti`; 0 for every state without technology, §7.2's
+"per-look chance 1" for leakage on a technological world).
+
 ## 3. Provenance
 
 "Verified" means the cited location was opened for this registry and the
@@ -444,6 +496,12 @@ not opened or does not state the number.
 | A random beam | chance f_b = Ω/4π | [Grimaldi 2017](https://arxiv.org/abs/1704.04028), Eq. 13–14 and the text between: a randomly oriented beam of solid angle Ω₀ multiplies the detection chance by Ω₀/4π. The same paper: signal longevities enter "only through their first moment" | Verified |
 | Leakage fades | no number adopted | [Forgan & Nichol 2011](https://arxiv.org/abs/1007.0850), §2: they "impose a limit of 100 years on the timescale for 'leaking' radio emission"; §4 calls it a hypothesis ("We hypothesis that they become radio quiet ... in 100 years"); §1, citing Loeb & Zaldarriaga: a military radar of 2 × 10⁹ W isotropic, "two orders of magnitude higher if beamed", seen by the SKA to about 200 pc "in one month of observation" | Verified as that paper's assumption, not a measurement. Loeb & Zaldarriaga not opened. Context for the Design age windows in §7 |
 | A deliberate beacon | no number adopted | [Benford, Benford & Benford 2010](https://arxiv.org/abs/0810.3966), §2: "Given Beacon ranges > 1000 ly, EIRPs >10¹⁶ W are needed"; §3: "galactic-scale Beacons demand effective isotropic radiated power >10¹⁷ W, emitted powers are >1 GW"; "narrow 'searchlight' beams and short 'dwell times'"; "They may revisit an area infrequently"; Eq. 6; and for a 10⁻⁴ radian beam "a second dwell time means F~10⁻⁴, so, from eq. 6 repeat time is only a day ... to dwell for, say, an hour, then one revisits every ten years" | Verified. Eq. 6 with those inputs gives 1.9 days and 18 years (OB-146, OB-147); the paper rounds. The review's claim that such beacons are narrow, pulsed and revisit rarely, labelled unverified there, is confirmed. The paper's beacons are broadband pulses; §7 uses the narrowband budget, a game approximation |
+| Natural line widths | none narrower than about 10⁻⁶ of the frequency | [Tarter 2001](https://doi.org/10.1146/annurev.astro.39.1.511), ARA&A 39, 511, "Artificial signals": natural emitters "1λ/λ ∼ 10−3 or 10−4. Water masers can achieve a limiting value of 1λ/λ as small as 10−6", technology "∼ 10−12". [Enriquez et al. 2017](https://doi.org/10.3847/1538-4357/aa8d1b): such signals are "too narrow to arise naturally from known natural astrophysical sources" | Verified (both opened). The presence 0 for states without technology rests on these |
+| Reference narrowband search | 1.1–1.9 GHz (800 MHz), 2.79 Hz channels, drift −4 to +4 Hz/s, 300 s scans, threshold S/N ≥ 10 | [Price et al. 2020](https://doi.org/10.3847/1538-3881/ab65f1), AJ 159, 86: "∼2.79 Hz", "drift rates between -4 to +4 Hz s-1", "S/N ≥10", five-minute pointings in ABACAD cadences; GBT L band 1.10–1.90 GHz. Enriquez et al. 2017: 3 Hz, ±2 Hz/s, S/N 25 on source | Verified. One drift step per channel per scan is a counting convention, Adopted |
+| False signals of interest per target observation | 1 / 2,769 | Enriquez et al. 2017: 11 events in 692 stars, all interference. Price et al. 2020: 15,998 + 5,102 + 77 events in 882 + 1005 + 189 star-receiver cadences, zero candidates. [Smith et al. 2021](https://doi.org/10.1038/s41550-021-01479-w), Nat. Astron. 5, 1148: Proxima Centauri for 26 h 9 min, 4,172,702 hits, 5,160 events, "only one event ... passed all rounds of filtering and visual inspection", blc1. [Sheikh et al. 2021](https://doi.org/10.1038/s41550-021-01508-8), Nat. Astron. 5, 1153: blc1 is "an electronically-drifting intermodulation product of local, time-varying interferers" | Verified. Counting the Proxima campaign as one target observation is Design (counting its cadences instead would lower the rate). Includes Earth's interference: for a ship far from Earth an upper bound |
+| Re-observation window | ±2 kHz | Sheikh et al. 2021: re-observations in November 2020 and April 2021 found "No signals of any drift rate" at "the blc1 frequency ±2 kHz"; the checklist asks to "Re-observe the target with both the same instrument and other instruments" | Verified. As a window for every confirmation, Adopted |
+| Normal tail | Q(x) from erfc | Press et al. 1992, Numerical Recipes in C, 2nd ed., §6.2, `erfcc` (Chebyshev fit, fractional error below 1.2 × 10⁻⁷) | Adopted; the fit was not re-derived, and the package tests it against Q(5) and Q(10) |
+| Mobile-phone leakage | about 4 GW, broadband, undetectable from 10 ly by a GBT-like receiver | [Saide, Garrett & Heeralall-Issur 2023](https://doi.org/10.1093/mnras/stad378), MNRAS 522, 2393: "the peak power leaking into space from mobile towers is ∼4 GW"; a civilisation "within 10 light years" with a GBT-like receiver "would not detect" it | Verified (abstract and text). Context only: broadband, so not a narrowband class; no row uses it |
 | Reference dish | 100 m, aperture efficiency 0.70, T_sys 25 K | The ship's starting radio receiver | Ruling 3 (Mark, attended 2026-11-12) |
 | Square-kilometre receiver | A_e = 10⁶ m², T_sys 25 K | The later, large radio receiver | Ruling 3 (Mark, attended 2026-11-12) |
 | Waste-heat model | §2.7 | [Wright et al. 2014](https://arxiv.org/abs/1408.1134) (the Ĝ search, paper II), §2.2 Eq. 2 and Eq. 5–6 with α = γ and ε = ν = 0; Table 1 defines γ and T_waste | Verified |
@@ -644,6 +702,22 @@ count as significant figures. Unless a row says otherwise:
 | OB-148 | Distance at which EIRP 10¹⁶ W gives a hint: reference dish, B = 1 Hz, t = 1 s | 3763 | ly |
 | OB-149 | The same for EIRP 10¹⁷ W | 1.190 × 10⁴ | ly |
 | OB-150 | OB-142 for a receiver in a random direction: OB-142 × OB-138 | 6.795 × 10⁻⁶ | — |
+| OB-151 | Trials in the reference search: 800 MHz / 2.79 Hz × (2 × 4 × 300 / 2.79 + 1) | 2.469 × 10¹¹ | — |
+| OB-152 | Chance that noise alone crosses SNR 5 somewhere in that search | 1.000 | — |
+| OB-153 | The same at SNR 7 | 0.2710 | — |
+| OB-154 | The same at SNR 8 | 1.536 × 10⁻⁴ | — |
+| OB-155 | The same at SNR 10 | 1.882 × 10⁻¹² | — |
+| OB-156 | Target observations in the three Breakthrough Listen searches: 692 + 2076 + 1 | 2769 | — |
+| OB-157 | False signals of interest per target observation, 1 / OB-156 | 3.611 × 10⁻⁴ | — |
+| OB-158 | Re-observation window's share of the search band, 4 kHz / 800 MHz | 5.000 × 10⁻⁶ | — |
+| OB-159 | Likelihood ratio of one detection at SNR 10 | 2769 | — |
+| OB-160 | Likelihood ratio of one detection at SNR 5 | 1.000 | — |
+| OB-161 | Likelihood ratio of two detections at SNR 10 in one window | 1.533 × 10¹² | — |
+| OB-162 | P(technological) after OB-159, prior [0.5 − m, 0.3, 0.2, 0, m, 0, 0, 0] with m = 1/24,000 | 0.1034 | — |
+| OB-163 | The same after OB-161 | 1.000 | — |
+| OB-164 | OB-162 with m = 1/3,000,000 | 9.221 × 10⁻⁴ | — |
+| OB-165 | OB-162 followed by a miss where the look would have reached SNR 10 | 3.307 × 10⁻⁸ | — |
+| OB-166 | Likelihood ratio of a miss at reachable SNR 1, Q(1 − 5)/Q(−5) | 0.9999686 | — |
 
 ### What the rows say about reach
 
@@ -709,6 +783,17 @@ with the feature document.
   days, or dwells an hour and returns after years (OB-146, OB-147), and it
   sweeps only the part of its sky it chose.
 - **TV-like leakage is a light-years signal** (OB-35 to OB-37), as §4.3 says.
+- **A narrowband detection is evidence only above the noise of the search,
+  and confirmation is what makes it decisive.** A search of 2.5 × 10¹¹ trials
+  crosses SNR 5 by chance almost surely (OB-152), so a hint-level carrier is
+  no evidence (OB-160). At SNR 10 the noise is gone (OB-155) and the measured
+  interference sets the worth of one detection: 2,769 to 1 (OB-159). Against
+  a prior of 1 in 24,000 that is a one-in-ten candidate (OB-162); against 1 in
+  3 million, one in a thousand (OB-164). Seen again in its window it is
+  1.5 × 10¹² to 1 (OB-161), and minds are certain to eight figures (OB-163).
+  Not seen again where it would have been, it falls below the prior (OB-165).
+  This is the survey practice of §3: every candidate so far has failed the
+  second look.
 - **Waste heat is a question of fraction, not distance.** One percent of a
   star's output at 300 K makes the star more than four times brighter at 10 µm
   (OB-39: the excess alone is 3.3 times the starlight). A fraction below
