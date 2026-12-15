@@ -23,7 +23,7 @@ Mark's words, verbatim, answering questions about Earth's doom and the Home pict
 
 > "yeah lets have them so we can reference them later. lets make it a difficulty setting how much time we have left."
 
-- **R1. Earth's remaining time N is a difficulty setting**, inside the canon range of about 10,000 to 24,000 Earth years until the rogue black hole's pass. The levels in §1 are ruled (Mark, 2026-10-19: "yes we will use those difficulty values for now"); playtesting may tune them.
+- **R1. Earth's remaining time N is a difficulty setting**, inside the canon range of about 10,000 to 24,000 Earth years until the rogue black hole's pass. The levels in §1 are ruled (Mark, 2026-10-19: "yes we will use those difficulty values for now"); playtesting may tune them. Confirmed by D-192 and D-195 (Mark, 2026-12-14 and 2026-12-15) over the brief 100,000-year Standard of 2026-11-12: the game's 1-in-N selection costs the same luck (1 in 36 universes) at every level (premise §2), so the default is the most epic clock, 24,000 years, renamed Standard (§1).
 - **R2. The crossing review's Home pictures become fate-dependent** past the point where the doom matters, with a **pool of picture variants per fate**: approaching, saved, scorched, ejected, captured, comet showers, diaspora (§4).
 
 ## Game vision alignment
@@ -47,9 +47,11 @@ N is chosen at new game, shown on the title card ("You have 100 years. The Earth
 
 | Level | N (Earth years) | Light-year budget (premise §2) | Black hole distance today at 45 / 100 / 300 km/s |
 |---|---|---|---|
-| Gentle | 24,000 | total path ≤ ~24,000 ly | 3.6 / 8.0 / 24 ly |
-| **Standard** (default) | 16,000 | total path ≤ ~16,000 ly | 2.4 / 5.3 / 16 ly |
-| Hard | 10,000 | total path ≤ ~10,000 ly | 1.5 / 3.3 / 10 ly |
+| **Standard** (default) | 24,000 | total path ≤ ~24,000 ly | 3.6 / 8.0 / 24 ly |
+| Hard | 16,000 | total path ≤ ~16,000 ly | 2.4 / 5.3 / 16 ly |
+| Harshest | 10,000 | total path ≤ ~10,000 ly | 1.5 / 3.3 / 10 ly |
+
+Renamed 2026-12-15 (D-195): the levels were Gentle 24,000, Standard 16,000 (default), Hard 10,000. The game's honest 1-in-N selection costs the same luck at every clock (1 in 36 universes; premise §2), so the default became the most epic clock, and the names moved with it so the default reads as Standard.
 
 The distances are speed × N (45 km/s = 1.50 × 10⁻⁴ c). The black hole's mass and speed stay tunable with N (premise §9); the difficulty picks N and the scenario derives the rest.
 
@@ -98,7 +100,7 @@ R2-HOME-TIERS gives each crossing a tier from Earth years (16 tiers, 0–15) and
 
 - **Before the fate window (t < F):** the tier picture, exactly as R2-HOME-TIERS ships it. Nothing changes. The exception is **faint early hints** (OQ3, 2026-10-27): a few tier variants in the centuries before F may carry quiet signs that Earth knows (ark scaffolds, new observatories). They are drawn as ordinary tier art and never show the fate itself.
 - **From the fate window on (t ≥ F):** the picture comes from the **fate pool** of `shown_fate(t)`, not the tier pool. The tier still sets the line's time words and the narration key.
-- **Where the window opens (OQ3, resolved 2026-10-27):** `F = min(10,000, N − 3,000)`. That is the canon floor already used by the home-tiers canon note (tiers 13–15), pulled earlier on Hard so that Hard still has an approaching stage: Gentle and Standard open at 10,000 years, Hard at 7,000 (inside tier 12).
+- **Where the window opens (OQ3, resolved 2026-10-27):** `F = min(10,000, N − 3,000)`. That is the canon floor already used by the home-tiers canon note (tiers 13–15), pulled earlier on the shortest clock so that it still has an approaching stage: Standard (24,000) and Hard (16,000) open at 10,000 years, Harshest (10,000) at 7,000 (inside tier 12).
 - **Today's tiers 13–15 pictures become the Saved pool** (§4). They were drawn as "no threat modelled", which is what a saved Earth looks like in deep time.
 - **The pick.** Same rule as D-86, with its own salt: `fateVariant(seed, fate, tier) = top53(splitmix64(fateKey(seed), fate × 16 + tier)) mod count(fate)`. It draws nothing from the world's `Rng`. One voyage, fate and tier always give the same picture; different tiers inside one fate can give different pictures.
 - **Older streams.** Streams below the protocol minor that adds `time.fate` show the tier picture, byte-identical to today.
@@ -192,7 +194,7 @@ A game design doc (`design_docs/planned/<release>/earth-fate-home.md`) will spec
 
 | # | Question | Proposal |
 |---|---|---|
-| OQ1 | The difficulty levels and their numbers | Gentle 24,000, Standard 16,000 (default), Hard 10,000. **Resolved (Mark, 2026-10-19):** these values, for now; playtesting tunes them |
+| OQ1 | The difficulty levels and their numbers | Gentle 24,000, Standard 16,000 (default), Hard 10,000. **Resolved (Mark, 2026-10-19):** these values, for now; playtesting tunes them. **Renamed (D-195, 2026-12-15):** Standard 24,000 (default), Hard 16,000, Harshest 10,000, since the luck is the same at every clock |
 | OQ2 | May the loop's variations vary N between runs (the AI steering towards kinder clocks), or does N stay the player's choice? | N stays the player's choice; the loop varies the black hole's pass distance q instead **Resolved (Mark, 2026-10-27):** N stays the player's choice; the loop varies q. |
 | OQ3 | Where the fate window opens | `F = min(10,000, N − 3,000)`. Should early tiers also hint that Earth knows (arks begun centuries in)? Proposal: not before F **Resolved (Mark, 2026-10-27):** F as proposed, **with faint early hints**: before F, a few tier pictures may carry quiet signs that Earth knows (ark scaffolds, new observatories), for players who look closely. Never a fate picture before F. |
 | OQ4 | Diaspora after N: keep the empty-town pool, or switch to the physical outcome's pool? | Keep diaspora until the comet-shower stage; the epilogue reports the physical outcome **Resolved (Mark, 2026-10-27):** as proposed. |
